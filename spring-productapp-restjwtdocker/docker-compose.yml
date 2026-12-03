@@ -1,0 +1,28 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: mysql-container
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: springdb
+    networks:
+      - productapp-network
+
+  product-app:
+   build:
+     context: .
+     dockerfile: Dockerfile
+   image: productapp
+   container_name: productapp_container
+   ports:
+     - 8081:8081
+   depends_on:
+     - mysql
+   networks:
+     - productapp-network
+
+networks:
+  productapp-network:
+    driver: bridge
